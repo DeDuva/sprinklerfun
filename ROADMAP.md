@@ -20,6 +20,14 @@ runs unattended: the daily Flume sync (Vercel cron, 17:00 UTC), the daily backup
 
 ## Now / Next / Later
 
+- **Maintenance mode — 2026-12-20 (owner's decision: nothing scheduled, nothing active).**
+  Switched off: `backup.yml` (disabled in Actions), Dependabot version updates (this PR
+  removes `.github/dependabot.yml`; restore it from the commit before this one — its
+  grouping rules are worth keeping) and Dependabot security-update PRs (repo setting,
+  `gh api -X PUT repos/DeDuva/sprinklerfun/automated-security-fixes` turns them back on).
+  Security *alerts* stay on. The Vercel cron (`/api/cron`, Flume sync) must be disabled in
+  the dashboard; while it is off, no water data is collected. Open Dependabot PRs #89–#94
+  were left as they were. To wake: re-enable the three switches, then read the entry below.
 - **Now — stopped here 2026-11-15.** Dependency hygiene only; no feature work in flight.
   - #86 rolled up every high advisory the `audit` gate had started failing on (all in dev
     tooling — production was never exposed) and retired the `braces` exception;
